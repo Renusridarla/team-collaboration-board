@@ -3,140 +3,153 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import CustomCursor from '../components/CustomCursor';
 import Magnetic from '../components/Magnetic';
+import { User, Mail, Lock, ShieldCheck, ArrowRight } from 'lucide-react';
 
 export default function RegisterPage() {
-  const [form, setForm] = useState({ name: '', email: '', password: '', role: 'Team Member' });
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [role, setRole] = useState('Team Member');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { register } = useAuth();
   const navigate = useNavigate();
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setForm((current) => ({ ...current, [name]: value }));
-    if (error) setError('');
-  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (isSubmitting) return;
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
     setError('');
-
-    const trimmedName = form.name.trim();
-    const trimmedEmail = form.email.trim();
-    const trimmedPassword = form.password.trim();
-
-    if (!trimmedName || !trimmedEmail || !trimmedPassword) {
-      setError('Please fill in all required fields.');
-      return;
-    }
-
-    if (trimmedPassword.length < 6) {
-      setError('Password must be at least 6 characters long.');
-      return;
-    }
-
     setIsSubmitting(true);
 
     try {
-      await register(trimmedName, trimmedEmail, trimmedPassword, form.role);
+      await register(name, email, password, role);
       navigate('/dashboard');
     } catch (err) {
-      setError(err.message || 'Registration failed. Email may already be in use.');
+      setError(err.message || 'Registration failed. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="relative min-h-screen bg-zinc-950 flex items-center justify-center px-4 py-12 text-zinc-100 overflow-hidden font-sans">
+    <div className="relative min-h-screen bg-[#050508] font-sans text-zinc-100 flex items-center justify-center p-4 overflow-hidden selection:bg-purple-900 selection:text-white">
       <CustomCursor />
 
-      {/* Ambient background glow */}
-      <div className="pointer-events-none absolute h-[600px] w-[600px] rounded-full bg-zinc-800/10 blur-[120px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
+      {/* Ambient glowing purple background spheres */}
+      <div className="pointer-events-none fixed -top-32 -left-32 h-[550px] w-[550px] rounded-full bg-purple-600/15 blur-[150px]" />
+      <div className="pointer-events-none fixed -bottom-32 -right-32 h-[550px] w-[550px] rounded-full bg-indigo-600/15 blur-[150px]" />
+      <div className="pointer-events-none fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[400px] w-[400px] rounded-full bg-fuchsia-600/10 blur-[160px]" />
 
-      <div className="w-full max-w-md space-y-6 relative z-10 animate-fade-in">
-        <div className="text-center space-y-2">
-          <Magnetic strength={6}>
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-900 border border-zinc-800 text-white font-bold text-lg shadow-lg">
+      <div className="w-full max-w-md relative z-10 animate-fade-in my-8">
+        {/* Brand Logo */}
+        <div className="flex flex-col items-center text-center mb-8">
+          <Magnetic strength={5}>
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 via-fuchsia-600 to-indigo-600 text-white font-black text-xl shadow-xl shadow-purple-600/40 mb-3">
               TC
             </div>
           </Magnetic>
-          <h1 className="text-2xl font-bold tracking-tight text-white">Create an Account</h1>
-          <p className="text-xs text-zinc-400">Join Team Collaboration Board to start managing projects</p>
+          <h1 className="text-3xl font-black tracking-tight text-white">Create an Account</h1>
+          <p className="text-sm text-purple-200/70 mt-1">Join Team Collaboration Board to start managing projects</p>
         </div>
 
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/90 p-6 shadow-2xl space-y-4">
-          {error && (
-            <div className="rounded-lg border border-zinc-700 bg-zinc-800 p-3 text-xs text-zinc-200 animate-scale-in">
-              {error}
-            </div>
-          )}
-
-          <form className="space-y-4" onSubmit={handleSubmit}>
-            <div>
-              <label className="block text-xs font-medium text-zinc-300 mb-1">Full Name *</label>
-              <input
-                type="text"
-                name="name"
-                value={form.name}
-                onChange={handleChange}
-                placeholder="John Doe"
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none"
-                required
-              />
-            </div>
+        {/* Register Glass Card */}
+        <div className="glass-card-purple p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {error && (
+              <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-semibold text-rose-300 animate-scale-in">
+                {error}
+              </div>
+            )}
 
             <div>
-              <label className="block text-xs font-medium text-zinc-300 mb-1">Email Address *</label>
-              <input
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                placeholder="name@company.com"
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none"
-                required
-              />
+              <label className="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-1.5">
+                Full Name *
+              </label>
+              <div className="relative">
+                <User size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400/60" />
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Renu Sri"
+                  className="w-full rounded-xl border border-purple-900/50 bg-purple-950/40 pl-11 pr-4 py-2.5 text-sm text-white placeholder-purple-300/40 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
+                />
+              </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-zinc-300 mb-1">Password *</label>
-              <input
-                type="password"
-                name="password"
-                value={form.password}
-                onChange={handleChange}
-                placeholder="Minimum 6 characters"
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none"
-                required
-              />
+              <label className="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-1.5">
+                Email Address *
+              </label>
+              <div className="relative">
+                <Mail size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400/60" />
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@company.com"
+                  className="w-full rounded-xl border border-purple-900/50 bg-purple-950/40 pl-11 pr-4 py-2.5 text-sm text-white placeholder-purple-300/40 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
+                />
+              </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-zinc-300 mb-1">Role</label>
-              <select
-                name="role"
-                value={form.role}
-                onChange={handleChange}
-                className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-zinc-500 focus:outline-none"
-              >
-                <option value="Team Member">Team Member</option>
-                <option value="Admin">Admin</option>
-              </select>
+              <label className="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-1.5">
+                Password *
+              </label>
+              <div className="relative">
+                <Lock size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400/60" />
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full rounded-xl border border-purple-900/50 bg-purple-950/40 pl-11 pr-4 py-2.5 text-sm text-white placeholder-purple-300/40 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-1.5">
+                Role
+              </label>
+              <div className="relative">
+                <ShieldCheck size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400/60" />
+                <select
+                  value={role}
+                  onChange={(e) => setRole(e.target.value)}
+                  className="w-full rounded-xl border border-purple-900/50 bg-purple-950/40 pl-11 pr-4 py-2.5 text-sm text-white focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
+                >
+                  <option value="Team Member" className="bg-[#050508] text-white">Team Member</option>
+                  <option value="Project Manager" className="bg-[#050508] text-white">Project Manager</option>
+                  <option value="Admin" className="bg-[#050508] text-white">Admin</option>
+                </select>
+              </div>
             </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-lg bg-zinc-100 px-4 py-2.5 text-sm font-semibold text-zinc-950 btn-interaction hover:bg-white disabled:opacity-50"
+              className="w-full btn-purple-glow py-3.5 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer mt-2"
             >
-              {isSubmitting ? 'Creating account...' : 'Create Account'}
+              {isSubmitting ? (
+                <span>Creating Account...</span>
+              ) : (
+                <>
+                  <span>Create Account</span>
+                  <ArrowRight size={16} />
+                </>
+              )}
             </button>
           </form>
 
-          <div className="pt-2 text-center text-xs text-zinc-400 border-t border-zinc-800">
+          <div className="mt-6 pt-5 border-t border-purple-900/40 text-center text-xs text-purple-300/70">
             Already have an account?{' '}
-            <Link to="/login" className="font-semibold text-white underline hover:text-zinc-300">
+            <Link to="/login" className="font-bold text-purple-300 hover:text-white transition-colors underline">
               Sign in
             </Link>
           </div>

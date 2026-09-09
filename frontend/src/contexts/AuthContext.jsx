@@ -4,26 +4,44 @@ import api from '../services/api';
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => {
+    try {
+      const stored = localStorage.getItem('user');
+      return stored ? JSON.parse(stored) : null;
+    } catch (e) {
+      return null;
+    }
+  });
   const [token, setToken] = useState(localStorage.getItem('token'));
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => {
+    // If we already have cached user, don't block the UI with loading screen
+    const storedUser = localStorage.getItem('user');
+    const storedToken = localStorage.getItem('token');
+    return Boolean(storedToken && !storedUser);
+  });
 
   useEffect(() => {
     const storedToken = localStorage.getItem('token');
     if (!storedToken) {
       setLoading(false);
+      setUser(null);
       return;
     }
 
+    // Validate profile in background with 4-second timeout limit
     api
-      .get('/auth/profile')
+      .get('/auth/profile', { timeout: 4000 })
       .then((response) => {
         setUser(response.data.user);
+        localStorage.setItem('user', JSON.stringify(response.data.user));
       })
-      .catch(() => {
-        localStorage.removeItem('token');
-        setToken(null);
-        setUser(null);
+      .catch((err) => {
+        if (err.response && err.response.status === 401) {
+          localStorage.removeItem('token');
+          localStorage.removeItem('user');
+          setToken(null);
+          setUser(null);
+        }
       })
       .finally(() => setLoading(false));
   }, []);
@@ -34,6 +52,7 @@ export function AuthProvider({ children }) {
       const { token: newToken, user: loggedInUser } = response.data;
 
       localStorage.setItem('token', newToken);
+      localStorage.setItem('user', JSON.stringify(loggedInUser));
       setToken(newToken);
       setUser(loggedInUser);
       return response.data;
@@ -49,6 +68,7 @@ export function AuthProvider({ children }) {
       const { token: newToken, user: registeredUser } = response.data;
 
       localStorage.setItem('token', newToken);
+      localStorage.setItem('user', JSON.stringify(registeredUser));
       setToken(newToken);
       setUser(registeredUser);
       return response.data;
@@ -60,6 +80,7 @@ export function AuthProvider({ children }) {
 
   const logout = () => {
     localStorage.removeItem('token');
+    localStorage.removeItem('user');
     setToken(null);
     setUser(null);
   };

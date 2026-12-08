@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import ThemeToggle from '../components/ThemeToggle';
+import BrandLogo from '../components/BrandLogo';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 
 export default function RegisterPage() {
@@ -51,8 +52,8 @@ export default function RegisterPage() {
 
       <div className="w-full max-w-md my-6">
         <div className="text-center mb-6">
-          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-yellow-400 to-orange-600 text-stone-950 font-bold text-sm">
-            TB
+          <div className="mb-3 flex justify-center">
+            <BrandLogo size="lg" />
           </div>
           <h1 className="text-2xl font-bold text-main">Create an Account</h1>
           <p className="text-sm text-muted mt-1">Join Team Board to manage your projects</p>

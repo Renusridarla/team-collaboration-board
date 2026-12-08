@@ -12,6 +12,7 @@ import {
 import NotificationBell from './NotificationBell';
 import SearchBar from './SearchBar';
 import ThemeToggle from './ThemeToggle';
+import BrandLogo from './BrandLogo';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -41,9 +42,7 @@ export default function DashboardLayout({ title, children }) {
       <aside className="w-full lg:w-60 border-b lg:border-b-0 lg:border-r border-[var(--border-main)] bg-[var(--bg-surface)] px-4 py-5 flex flex-col justify-between shrink-0">
         <div>
           <div className="flex items-center gap-2.5 px-2 mb-6">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-yellow-400 to-orange-600 text-stone-950 font-bold text-xs">
-              TB
-            </div>
+            <BrandLogo size="sm" />
             <div>
               <h2 className="text-sm font-semibold text-main leading-tight">Team Board</h2>
               <p className="text-xs text-muted">Workspace</p>

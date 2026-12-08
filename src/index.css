@@ -4,8 +4,9 @@
 html.dark {
   --bg-page: #0c0a09;
   --bg-surface: #151210;
+  --bg-surface-elevated: #1b1714;
   --bg-subtle: #1f1a16;
-  --border-main: #2e261f;
+  --border-main: rgba(255, 255, 255, 0.09);
   --text-main: #fafaf9;
   --text-muted: #a8a29e;
   --accent: #ea580c;
@@ -16,6 +17,7 @@ html.dark {
 html.light {
   --bg-page: #fffdf7;
   --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
   --bg-subtle: #fef7e6;
   --border-main: #ede0c4;
   --text-main: #1c1917;
@@ -35,16 +37,16 @@ html.light {
   }
 }
 
-/* Simple clean UI primitives */
+/* Spotmies-inspired Clean Surface & Pill Primitives (Yellow & Orange Theme) */
 .card-simple {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-main);
-  border-radius: 0.75rem;
-  transition: border-color 0.15s ease;
+  border-radius: 1.5rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .card-simple-hover:hover {
-  border-color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.55);
 }
 
 .surface-subtle {
@@ -64,11 +66,26 @@ html.light {
   border-color: var(--border-main);
 }
 
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-main);
+  background-color: var(--bg-subtle);
+  padding: 0.375rem 0.875rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
 .input-simple {
-  background-color: var(--bg-page);
+  background-color: var(--bg-subtle);
   border: 1px solid var(--border-main);
   color: var(--text-main);
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   transition: border-color 0.15s ease;
 }
 
@@ -84,9 +101,9 @@ html.light {
 .btn-primary {
   background-color: var(--accent);
   color: #ffffff;
-  border-radius: 0.5rem;
+  border-radius: 9999px;
   font-weight: 600;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -102,19 +119,19 @@ html.light {
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-main);
   color: var(--text-main);
-  border-radius: 0.5rem;
+  border-radius: 9999px;
   font-weight: 500;
-  transition: background-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .btn-secondary:hover:not(:disabled) {
-  opacity: 0.85;
+  border-color: rgba(245, 158, 11, 0.55);
 }
 
 /* Skeleton Loading Pulse */
 .skeleton-box {
   background-color: var(--bg-subtle);
-  border-radius: 0.375rem;
+  border-radius: 0.75rem;
   animation: skeleton-pulse 1.5s ease-in-out infinite;
 }
 
@@ -127,7 +144,7 @@ html.light {
   }
 }
 
-/* Simple Scrollbar */
+/* Clean Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -139,5 +156,5 @@ html.light {
 
 ::-webkit-scrollbar-thumb {
   background: var(--border-main);
-  border-radius: 3px;
+  border-radius: 9999px;
 }

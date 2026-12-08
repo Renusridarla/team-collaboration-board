@@ -1,42 +1,66 @@
-export default function BrandLogo({ size = 'md', className = '' }) {
-  const sizeClasses = {
-    sm: 'h-9 w-9 rounded-xl',
-    md: 'h-11 w-11 rounded-xl',
-    lg: 'h-14 w-14 rounded-2xl',
-  };
-
+export default function BrandLogo({ size = 'md', showWordmark = false, className = '' }) {
   const iconSizes = {
-    sm: 20,
-    md: 24,
-    lg: 30,
+    sm: 30,
+    md: 36,
+    lg: 44,
   };
 
-  const boxClass = sizeClasses[size] || sizeClasses.md;
   const svgSize = iconSizes[size] || iconSizes.md;
 
   return (
-    <div
-      className={`inline-flex items-center justify-center bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-600 ring-1 ring-amber-200/50 shadow-md shadow-orange-600/20 ${boxClass} ${className}`}
-      aria-label="Team Board Logo"
-    >
+    <div className={`inline-flex items-center gap-3 ${className}`} aria-label="Team Board Logo">
       <svg
         width={svgSize}
         height={svgSize}
-        viewBox="0 0 28 28"
+        viewBox="0 0 40 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
+        className="shrink-0"
       >
-        {/* Board Header Bar */}
-        <rect x="4" y="4.5" width="20" height="4" rx="1.5" fill="#1C1917" />
-        {/* Left Kanban Column */}
-        <rect x="4" y="10.5" width="5.5" height="13" rx="1.75" fill="#1C1917" />
-        {/* Middle Column (split cards) */}
-        <rect x="11.25" y="10.5" width="5.5" height="7" rx="1.75" fill="#1C1917" />
-        <rect x="11.25" y="19" width="5.5" height="4.5" rx="1.5" fill="#1C1917" fillOpacity="0.65" />
-        {/* Right Column + Team Node */}
-        <rect x="18.5" y="10.5" width="5.5" height="9.5" rx="1.75" fill="#1C1917" />
-        <circle cx="21.25" cy="22" r="2" fill="#1C1917" fillOpacity="0.8" />
+        <defs>
+          <linearGradient id="tbRibbonTop" x1="4" y1="6" x2="36" y2="16" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FDE047" />
+            <stop offset="100%" stopColor="#F59E0B" />
+          </linearGradient>
+          <linearGradient id="tbRibbonMid" x1="4" y1="15" x2="36" y2="25" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FBBF24" />
+            <stop offset="100%" stopColor="#EA580C" />
+          </linearGradient>
+          <linearGradient id="tbRibbonBot" x1="8" y1="24" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#F97316" />
+            <stop offset="100%" stopColor="#C2410C" />
+          </linearGradient>
+        </defs>
+
+        {/* Top dynamic ribbon bar */}
+        <path
+          d="M8 12.5C8 9.46243 10.4624 7 13.5 7H32C33.6569 7 35 8.34315 35 10C35 11.6569 33.6569 13 32 13H15.5C14.1193 13 13 14.1193 13 15.5V16H8V12.5Z"
+          fill="url(#tbRibbonTop)"
+        />
+        {/* Middle interlocking S-wave board ribbon */}
+        <path
+          d="M6 20C6 18.3431 7.34315 17 9 17H28.5C31.5376 17 34 19.4624 34 22.5V23.5C34 25.1569 32.6569 26.5 31 26.5H27.5V23C27.5 22.1716 26.8284 21.5 26 21.5H9C7.34315 21.5 6 20.8284 6 20Z"
+          fill="url(#tbRibbonMid)"
+        />
+        {/* Bottom supporting ribbon */}
+        <path
+          d="M8 30C8 28.3431 9.34315 27 11 27H25.5C27.1569 27 28.5 28.3431 28.5 30C28.5 31.6569 27.1569 33 25.5 33H11C9.34315 33 8 31.6569 8 30Z"
+          fill="url(#tbRibbonBot)"
+        />
+        {/* Collaboration pulse accent dot */}
+        <circle cx="32.5" cy="30" r="2.75" fill="#FDE047" />
       </svg>
+
+      {showWordmark && (
+        <div className="leading-none text-left">
+          <div className="text-sm font-bold tracking-[0.16em] uppercase text-main">
+            TEAM BOARD
+          </div>
+          <div className="mt-1 text-[10px] font-medium tracking-[0.12em] uppercase text-muted">
+            Collaborate With Ease
+          </div>
+        </div>
+      )}
     </div>
   );
 }

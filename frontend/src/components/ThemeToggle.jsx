@@ -11,9 +11,9 @@ export default function ThemeToggle() {
       type="button"
       aria-label="Toggle Theme"
       title={`Switch to ${isLight ? 'Dark' : 'Light'} Mode`}
-      className="btn-secondary flex h-9 w-9 items-center justify-center rounded-lg"
+      className="btn-secondary flex h-9 w-9 items-center justify-center rounded-full cursor-pointer"
     >
-      {isLight ? <Moon size={16} /> : <Sun size={16} />}
+      {isLight ? <Moon size={15} /> : <Sun size={15} className="text-amber-400" />}
     </button>
   );
 }

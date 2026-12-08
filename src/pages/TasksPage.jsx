@@ -72,10 +72,11 @@ export default function TasksPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-semibold text-main">Tasks</h2>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-500">Deliverables</p>
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-main">Tasks</h2>
             <p className="text-sm text-muted">Manage work across your projects.</p>
           </div>
-          <Link to="/tasks/new" className="btn-primary px-4 py-2 text-sm">
+          <Link to="/tasks/new" className="btn-primary px-5 py-2 text-sm">
             Create task
           </Link>
         </div>

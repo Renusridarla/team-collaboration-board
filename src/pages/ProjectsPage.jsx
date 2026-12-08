@@ -33,15 +33,18 @@ export default function ProjectsPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h2 className="text-xl font-semibold text-main">Projects</h2>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-500">Portfolio</p>
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-main">All Projects</h2>
             <p className="text-sm text-muted">Browse and manage team projects.</p>
           </div>
           <Link
             to="/projects/new"
-            className="btn-primary inline-flex items-center justify-center gap-2 px-4 py-2 text-sm"
+            className="btn-primary inline-flex items-center justify-center gap-2 pl-5 pr-3 py-2 text-sm"
           >
-            <Plus size={16} />
             <span>Create Project</span>
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-black/15">
+              <Plus size={14} />
+            </span>
           </Link>
         </div>
 

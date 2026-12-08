@@ -1,57 +1,62 @@
 import { Link } from 'react-router-dom';
-import { Users, Calendar } from 'lucide-react';
+import { Users, Calendar, FolderKanban, ArrowRight } from 'lucide-react';
 
 export default function ProjectCard({ project, onEdit, onDelete }) {
   const formattedDate = project?.createdAt ? new Date(project.createdAt).toLocaleDateString() : 'Recently';
 
   return (
-    <div className="card-simple card-simple-hover p-5 flex flex-col justify-between">
+    <div className="group card-simple card-simple-hover p-6 md:p-7 flex flex-col justify-between">
       <div>
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-xs text-muted">{project?.workspaceName || 'Workspace'}</p>
-            <h3 className="mt-0.5 text-base font-semibold text-main truncate">
-              {project?.projectName || 'Untitled Project'}
-            </h3>
+        <div className="flex items-start justify-between gap-3 mb-4">
+          <div className="surface-subtle flex h-11 w-11 items-center justify-center rounded-2xl text-amber-500 group-hover:bg-orange-600 group-hover:text-white transition-colors shrink-0">
+            <FolderKanban size={19} />
           </div>
-          <span className="surface-subtle rounded-md px-2.5 py-0.5 text-xs font-medium text-muted shrink-0">
+          <span className="surface-subtle rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-amber-500 shrink-0">
             {project?.status || 'Active'}
           </span>
         </div>
 
-        <p className="mt-2.5 text-sm text-muted line-clamp-2">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+          {project?.workspaceName || 'Workspace'}
+        </p>
+        <h3 className="mt-1 text-xl font-bold tracking-tight text-main truncate">
+          {project?.projectName || 'Untitled Project'}
+        </h3>
+
+        <p className="mt-2.5 text-sm text-muted line-clamp-2 leading-relaxed">
           {project?.description || 'No description provided yet.'}
         </p>
 
         <div className="mt-4 flex flex-wrap gap-3 text-xs text-muted">
           <span className="inline-flex items-center gap-1.5">
-            <Users size={13} />
+            <Users size={13} className="text-amber-500" />
             {project?.members?.length || 0} members
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <Calendar size={13} />
+            <Calendar size={13} className="text-amber-500" />
             {formattedDate}
           </span>
         </div>
       </div>
 
-      <div className="mt-5 pt-3 border-t border-[var(--border-main)] flex items-center justify-between gap-2">
+      <div className="mt-6 pt-4 border-t border-[var(--border-main)] flex items-center justify-between gap-2">
         <Link
           to={`/projects/${project?._id}`}
-          className="text-xs font-semibold text-orange-500 hover:text-amber-500"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-500 hover:text-amber-500"
         >
-          View details
+          <span>View Details</span>
+          <ArrowRight size={13} />
         </Link>
         <div className="flex items-center gap-2">
           <button
             onClick={() => onEdit(project)}
-            className="btn-secondary px-2.5 py-1 text-xs"
+            className="btn-secondary px-3 py-1.5 text-xs cursor-pointer"
           >
             Edit
           </button>
           <button
             onClick={() => onDelete(project)}
-            className="btn-secondary px-2.5 py-1 text-xs hover:text-rose-500"
+            className="btn-secondary px-3 py-1.5 text-xs hover:text-rose-500 cursor-pointer"
           >
             Delete
           </button>

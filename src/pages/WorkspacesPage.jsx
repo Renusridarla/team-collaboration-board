@@ -60,15 +60,18 @@ export default function WorkspacesPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h2 className="text-xl font-semibold text-main">Your Workspaces</h2>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-500">Environments</p>
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-main">Your Workspaces</h2>
             <p className="text-sm text-muted">Manage collaboration environments and team projects.</p>
           </div>
           <button
             onClick={() => setShowModal(true)}
-            className="btn-primary inline-flex items-center justify-center gap-2 px-4 py-2 text-sm"
+            className="btn-primary inline-flex items-center justify-center gap-2 pl-5 pr-3 py-2 text-sm cursor-pointer"
           >
-            <Plus size={16} />
             <span>Create Workspace</span>
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-black/15">
+              <Plus size={14} />
+            </span>
           </button>
         </div>
 
@@ -98,29 +101,29 @@ export default function WorkspacesPage() {
               <div
                 key={ws._id}
                 onClick={() => navigate(`/workspaces/${ws._id}`)}
-                className="card-simple card-simple-hover p-5 flex flex-col justify-between cursor-pointer"
+                className="group card-simple card-simple-hover p-6 md:p-7 flex flex-col justify-between cursor-pointer"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="surface-subtle flex h-9 w-9 items-center justify-center rounded-lg text-main">
-                      <Building2 size={18} />
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="surface-subtle flex h-11 w-11 items-center justify-center rounded-2xl text-amber-500 group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                      <Building2 size={19} />
                     </div>
-                    <span className="surface-subtle text-xs px-2.5 py-0.5 rounded-md text-muted">
+                    <span className="surface-subtle text-[11px] uppercase tracking-[0.12em] font-semibold px-3 py-1 rounded-full text-amber-500">
                       {ws.owner?._id ? ws.owner.name || 'Owner' : 'Workspace'}
                     </span>
                   </div>
-                  <h3 className="text-base font-semibold text-main">{ws.name}</h3>
-                  <p className="mt-1 text-sm text-muted line-clamp-2">
+                  <h3 className="text-xl font-bold tracking-tight text-main">{ws.name}</h3>
+                  <p className="mt-2 text-sm text-muted line-clamp-2 leading-relaxed">
                     {ws.description || 'No description provided.'}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-[var(--border-main)] flex items-center justify-between text-xs text-muted">
+                <div className="mt-6 pt-4 border-t border-[var(--border-main)] flex items-center justify-between text-xs text-muted">
                   <span className="flex items-center gap-1.5">
-                    <Users size={13} />
+                    <Users size={13} className="text-amber-500" />
                     {ws.members?.length || 1} members
                   </span>
-                  <span className="flex items-center gap-1 font-medium text-orange-500">
+                  <span className="flex items-center gap-1.5 font-semibold text-orange-500">
                     Open <ArrowRight size={13} />
                   </span>
                 </div>

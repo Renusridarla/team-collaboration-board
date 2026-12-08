@@ -38,7 +38,7 @@ export default function ProjectCard({ project, onEdit, onDelete }) {
       <div className="mt-5 pt-3 border-t border-[var(--border-main)] flex items-center justify-between gap-2">
         <Link
           to={`/projects/${project?._id}`}
-          className="text-xs font-semibold text-indigo-500 hover:text-indigo-400"
+          className="text-xs font-semibold text-orange-500 hover:text-amber-500"
         >
           View details
         </Link>

@@ -75,7 +75,7 @@ export default function TaskForm({ initialValues, projects, onSubmit, isSubmitti
         <input type="date" name="deadline" value={form.deadline} onChange={handleChange} className="w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-white outline-none" />
       </div>
       {error ? <p className="text-sm text-rose-400">{error}</p> : null}
-      <button type="submit" disabled={isSubmitting} className="w-full rounded-xl bg-cyan-500 px-4 py-2 font-medium text-white transition hover:bg-cyan-400 disabled:opacity-70">
+      <button type="submit" disabled={isSubmitting} className="btn-primary w-full px-4 py-2 text-sm">
         {isSubmitting ? 'Saving...' : submitLabel}
       </button>
     </form>

@@ -82,7 +82,7 @@ export default function LoginPage() {
 
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
-          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-white font-bold text-sm">
+          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-yellow-400 to-orange-600 text-stone-950 font-bold text-sm">
             TB
           </div>
           <h1 className="text-2xl font-bold text-main">
@@ -100,7 +100,7 @@ export default function LoginPage() {
             <div className="grid grid-cols-2 gap-1 p-1 mb-6 rounded-lg surface-subtle">
               <button
                 type="button"
-                className="py-2 text-xs font-semibold rounded-md bg-indigo-600 text-white"
+                className="py-2 text-xs font-semibold rounded-md bg-orange-600 text-white"
               >
                 Sign In
               </button>
@@ -183,14 +183,14 @@ export default function LoginPage() {
                         setResetEmail(email);
                         setIsForgotPassword(true);
                       }}
-                      className="text-indigo-400 hover:underline font-medium"
+                      className="text-amber-500 hover:underline font-medium"
                     >
                       Forgot password?
                     </button>
                     <button
                       type="button"
                       onClick={() => navigate('/register', { state: { email } })}
-                      className="text-indigo-400 hover:underline font-medium"
+                      className="text-amber-500 hover:underline font-medium"
                     >
                       Create account instead
                     </button>
@@ -219,7 +219,7 @@ export default function LoginPage() {
                       setResetEmail(email);
                       setIsForgotPassword(true);
                     }}
-                    className="text-xs text-indigo-500 hover:underline"
+                    className="text-xs text-amber-500 hover:underline"
                   >
                     Forgot?
                   </button>
@@ -256,7 +256,7 @@ export default function LoginPage() {
 
           <div className="mt-5 pt-4 border-t border-[var(--border-main)] text-center text-xs text-muted">
             Don't have an account yet?{' '}
-            <Link to="/register" state={{ email }} className="font-semibold text-indigo-500 hover:underline">
+            <Link to="/register" state={{ email }} className="font-semibold text-orange-500 hover:underline">
               Create account
             </Link>
           </div>

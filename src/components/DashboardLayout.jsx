@@ -41,7 +41,7 @@ export default function DashboardLayout({ title, children }) {
       <aside className="w-full lg:w-60 border-b lg:border-b-0 lg:border-r border-[var(--border-main)] bg-[var(--bg-surface)] px-4 py-5 flex flex-col justify-between shrink-0">
         <div>
           <div className="flex items-center gap-2.5 px-2 mb-6">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white font-bold text-xs">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-yellow-400 to-orange-600 text-stone-950 font-bold text-xs">
               TB
             </div>
             <div>
@@ -58,7 +58,7 @@ export default function DashboardLayout({ title, children }) {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-indigo-600/10 text-indigo-500'
+                      ? 'bg-orange-500/15 text-amber-500'
                       : 'text-muted hover:bg-[var(--bg-subtle)] hover:text-[var(--text-main)]'
                   }`
                 }

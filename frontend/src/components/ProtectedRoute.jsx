@@ -20,7 +20,7 @@ export default function ProtectedRoute() {
     return (
       <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] flex flex-col items-center justify-center px-4">
         <div className="flex flex-col items-center gap-3 text-center">
-          <div className="h-8 w-8 rounded-full border-2 border-[var(--border-main)] border-t-indigo-500 animate-spin" />
+          <div className="h-8 w-8 rounded-full border-2 border-[var(--border-main)] border-t-orange-500 animate-spin" />
           <div>
             <p className="text-sm font-medium text-main">Loading workspace...</p>
             {slowServerMessage && (

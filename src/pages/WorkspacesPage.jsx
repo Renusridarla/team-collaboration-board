@@ -120,7 +120,7 @@ export default function WorkspacesPage() {
                     <Users size={13} />
                     {ws.members?.length || 1} members
                   </span>
-                  <span className="flex items-center gap-1 font-medium text-indigo-500">
+                  <span className="flex items-center gap-1 font-medium text-orange-500">
                     Open <ArrowRight size={13} />
                   </span>
                 </div>

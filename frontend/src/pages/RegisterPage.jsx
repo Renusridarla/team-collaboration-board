@@ -51,7 +51,7 @@ export default function RegisterPage() {
 
       <div className="w-full max-w-md my-6">
         <div className="text-center mb-6">
-          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-white font-bold text-sm">
+          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-yellow-400 to-orange-600 text-stone-950 font-bold text-sm">
             TB
           </div>
           <h1 className="text-2xl font-bold text-main">Create an Account</h1>
@@ -69,7 +69,7 @@ export default function RegisterPage() {
             </button>
             <button
               type="button"
-              className="py-2 text-xs font-semibold rounded-md bg-indigo-600 text-white"
+              className="py-2 text-xs font-semibold rounded-md bg-orange-600 text-white"
             >
               Create Account
             </button>
@@ -174,7 +174,7 @@ export default function RegisterPage() {
 
           <div className="mt-5 pt-4 border-t border-[var(--border-main)] text-center text-xs text-muted">
             Already have an account?{' '}
-            <Link to="/login" state={{ email }} className="font-semibold text-indigo-500 hover:underline">
+            <Link to="/login" state={{ email }} className="font-semibold text-orange-500 hover:underline">
               Sign in
             </Link>
           </div>

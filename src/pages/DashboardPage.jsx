@@ -78,7 +78,7 @@ export default function DashboardPage() {
                 <div key={s.title} className="card-simple p-5">
                   <div className="flex items-center justify-between text-muted">
                     <span className="text-xs font-medium">{s.title}</span>
-                    <s.icon size={16} />
+                    <s.icon size={16} className="text-amber-500" />
                   </div>
                   <p className="mt-3 text-2xl font-bold text-main">{s.value}</p>
                 </div>
@@ -92,7 +92,7 @@ export default function DashboardPage() {
                   <h2 className="text-base font-semibold text-main">Recent Activity</h2>
                   <button
                     onClick={() => navigate('/activity')}
-                    className="text-xs font-medium text-indigo-500 hover:text-indigo-400"
+                    className="text-xs font-medium text-orange-500 hover:text-amber-500"
                   >
                     View all
                   </button>
@@ -118,7 +118,7 @@ export default function DashboardPage() {
                       <div
                         key={item.id}
                         onClick={() => navigate(`/tasks/${item.id}`)}
-                        className="surface-subtle rounded-lg p-3 cursor-pointer flex items-center justify-between hover:border-indigo-500/50 transition-colors"
+                        className="surface-subtle rounded-lg p-3 cursor-pointer flex items-center justify-between hover:border-amber-500/60 transition-colors"
                       >
                         <div className="min-w-0 pr-3">
                           <p className="text-sm font-medium text-main truncate">{item.title}</p>

@@ -9,7 +9,7 @@ export default function ProfilePage() {
       <div className="max-w-2xl space-y-4">
         <div className="card-simple p-6">
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-indigo-600/15 text-indigo-500 text-lg font-semibold">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-amber-500/15 text-amber-500 text-lg font-semibold">
               {user?.name?.charAt(0)?.toUpperCase() || 'U'}
             </div>
             <div>

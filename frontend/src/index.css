@@ -2,25 +2,27 @@
 
 :root,
 html.dark {
-  --bg-page: #09090b;
-  --bg-surface: #111114;
-  --bg-subtle: #18181b;
-  --border-main: #27272a;
-  --text-main: #f4f4f5;
-  --text-muted: #a1a1aa;
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
+  --bg-page: #0c0a09;
+  --bg-surface: #151210;
+  --bg-subtle: #1f1a16;
+  --border-main: #2e261f;
+  --text-main: #fafaf9;
+  --text-muted: #a8a29e;
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --accent-yellow: #facc15;
 }
 
 html.light {
-  --bg-page: #f8fafc;
+  --bg-page: #fffdf7;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --border-main: #e2e8f0;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
+  --bg-subtle: #fef7e6;
+  --border-main: #ede0c4;
+  --text-main: #1c1917;
+  --text-muted: #78716c;
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --accent-yellow: #d97706;
 }
 
 @layer base {
@@ -42,7 +44,7 @@ html.light {
 }
 
 .card-simple-hover:hover {
-  border-color: #6366f1;
+  border-color: #f59e0b;
 }
 
 .surface-subtle {
@@ -76,7 +78,7 @@ html.light {
 
 .input-simple:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: #f59e0b;
 }
 
 .btn-primary {

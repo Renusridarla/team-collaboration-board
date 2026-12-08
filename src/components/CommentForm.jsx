@@ -24,7 +24,7 @@ export default function CommentForm({ onSubmit }) {
       <div className="flex justify-end">
         <button
           type="submit"
-          className="rounded-md bg-cyan-600 px-4 py-2 text-sm text-white"
+          className="btn-primary px-4 py-2 text-sm"
         >
           Comment
         </button>

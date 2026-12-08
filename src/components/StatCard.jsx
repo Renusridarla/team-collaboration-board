@@ -1,4 +1,4 @@
-export default function StatCard({ title, value, change, accentClass = 'bg-cyan-500/10 text-cyan-300' }) {
+export default function StatCard({ title, value, change, accentClass = 'bg-amber-500/15 text-amber-500' }) {
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-lg shadow-slate-950/30">
       <div className="flex items-start justify-between gap-3">

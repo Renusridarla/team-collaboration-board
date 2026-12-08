@@ -68,7 +68,7 @@ export default function CommentCard({
 
               <button
                 onClick={() => onUpdated(comment._id, text)}
-                className="rounded-md bg-cyan-600 px-3 py-1 text-xs"
+                className="btn-primary px-3 py-1 text-xs"
               >
                 Save
               </button>

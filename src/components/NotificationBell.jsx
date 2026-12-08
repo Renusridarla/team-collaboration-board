@@ -43,7 +43,7 @@ export default function NotificationBell() {
       >
         <Bell size={16} />
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-semibold text-white">
+          <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-600 px-1 text-[10px] font-semibold text-white">
             {unreadCount}
           </span>
         )}
@@ -72,7 +72,7 @@ export default function NotificationBell() {
                 <div className="mt-0.5 text-xs text-muted">{n.message}</div>
                 <div className="mt-2 flex gap-3">
                   {!n.isRead && (
-                    <button onClick={() => markRead(n._id)} className="text-xs font-medium text-indigo-500">
+                    <button onClick={() => markRead(n._id)} className="text-xs font-medium text-amber-500">
                       Mark read
                     </button>
                   )}

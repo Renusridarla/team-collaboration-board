@@ -4,7 +4,6 @@ import DashboardLayout from '../components/DashboardLayout';
 import EmptyState from '../components/EmptyState';
 import { CardSkeleton } from '../components/SkeletonLoader';
 import ProjectList from '../components/ProjectList';
-import Magnetic from '../components/Magnetic';
 import { useProjects } from '../hooks/useProjects';
 import { Plus } from 'lucide-react';
 
@@ -31,37 +30,35 @@ export default function ProjectsPage() {
 
   return (
     <DashboardLayout title="Projects">
-      <div className="space-y-6 animate-fade-in">
+      <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-white tracking-tight">Projects</h2>
-            <p className="text-sm text-zinc-400">Browse and manage team collaboration projects</p>
+            <h2 className="text-xl font-semibold text-main">Projects</h2>
+            <p className="text-sm text-muted">Browse and manage team projects.</p>
           </div>
-          <Magnetic strength={8}>
-            <Link
-              to="/projects/new"
-              className="flex items-center justify-center gap-2 rounded-lg bg-zinc-100 px-4 py-2.5 text-sm font-semibold text-zinc-950 btn-interaction hover:bg-white shadow"
-            >
-              <Plus size={18} />
-              <span>Create Project</span>
-            </Link>
-          </Magnetic>
+          <Link
+            to="/projects/new"
+            className="btn-primary inline-flex items-center justify-center gap-2 px-4 py-2 text-sm"
+          >
+            <Plus size={16} />
+            <span>Create Project</span>
+          </Link>
         </div>
 
         {error ? (
-          <div className="rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-3 text-sm text-zinc-200">
+          <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-400">
             {error}
           </div>
         ) : null}
 
         {success ? (
-          <div className="rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-3 text-sm text-zinc-200">
+          <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-400">
             {success}
           </div>
         ) : null}
 
         {loading ? (
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {[...Array(3)].map((_, i) => (
               <CardSkeleton key={i} />
             ))}
@@ -69,7 +66,7 @@ export default function ProjectsPage() {
         ) : !projects || projects.length === 0 ? (
           <EmptyState
             title="No projects available"
-            description="There are no projects created yet. Click 'Create Project' to get started."
+            description="Create a project to get started."
             actionText="Create Project"
             onAction={() => navigate('/projects/new')}
           />

@@ -74,12 +74,11 @@ export default function TeamPage() {
 
   return (
     <DashboardLayout title="Team & Invitations">
-      <div className="space-y-8 animate-fade-in">
-        {/* Header */}
+      <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-white tracking-tight">Team Collaboration</h2>
-            <p className="text-sm text-zinc-400">View team members and pending workspace invitations</p>
+            <h2 className="text-xl font-semibold text-main">Team Collaboration</h2>
+            <p className="text-sm text-muted">View team members and pending workspace invitations.</p>
           </div>
         </div>
 
@@ -90,19 +89,19 @@ export default function TeamPage() {
         ) : (
           <>
             {/* Invite Form Card */}
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-6 shadow-xl">
-              <h3 className="text-lg font-semibold text-white mb-1 flex items-center gap-2">
-                <UserPlus size={18} className="text-zinc-400" /> Invite Team Member
+            <div className="card-simple p-5">
+              <h3 className="text-base font-semibold text-main mb-1 flex items-center gap-2">
+                <UserPlus size={17} className="text-muted" /> Invite Team Member
               </h3>
-              <p className="text-xs text-zinc-400 mb-4">Add a registered user to your workspace by email</p>
+              <p className="text-xs text-muted mb-4">Add a registered user to your workspace by email.</p>
 
               <form onSubmit={handleSendInvite} className="grid gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="block text-xs font-medium text-zinc-300 mb-1">Target Workspace</label>
+                  <label className="block text-xs font-medium text-muted mb-1">Target Workspace</label>
                   <select
                     value={selectedWorkspace}
                     onChange={(e) => setSelectedWorkspace(e.target.value)}
-                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-zinc-500 focus:outline-none"
+                    className="input-simple w-full px-3.5 py-2 text-sm"
                   >
                     {workspaces.map((ws) => (
                       <option key={ws._id} value={ws._id}>
@@ -113,14 +112,14 @@ export default function TeamPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-zinc-300 mb-1">User Email</label>
+                  <label className="block text-xs font-medium text-muted mb-1">User Email</label>
                   <input
                     type="email"
                     required
                     placeholder="teammate@example.com"
                     value={inviteEmail}
                     onChange={(e) => setInviteEmail(e.target.value)}
-                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-zinc-500 focus:outline-none"
+                    className="input-simple w-full px-3.5 py-2 text-sm"
                   />
                 </div>
 
@@ -128,7 +127,7 @@ export default function TeamPage() {
                   <button
                     type="submit"
                     disabled={inviting || !selectedWorkspace || !inviteEmail.trim()}
-                    className="w-full rounded-lg bg-zinc-100 px-4 py-2.5 text-sm font-semibold text-zinc-950 btn-interaction hover:bg-white disabled:opacity-50"
+                    className="btn-primary w-full px-4 py-2 text-sm"
                   >
                     {inviting ? 'Inviting...' : 'Add Member'}
                   </button>
@@ -139,26 +138,26 @@ export default function TeamPage() {
             {/* Pending Invitations Section */}
             {invitations.length > 0 && (
               <div>
-                <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-                  <Mail size={18} className="text-zinc-400" /> Pending Invitations ({invitations.length})
+                <h3 className="text-base font-semibold text-main mb-3 flex items-center gap-2">
+                  <Mail size={17} className="text-muted" /> Pending Invitations ({invitations.length})
                 </h3>
 
                 <div className="space-y-3">
                   {invitations.map((inv) => (
                     <div
                       key={inv._id}
-                      className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 rounded-xl border border-zinc-800 bg-zinc-900/90 p-4 shadow card-hover"
+                      className="card-simple flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200">
-                          <Building2 size={20} />
+                        <div className="surface-subtle flex h-9 w-9 items-center justify-center rounded-lg text-main">
+                          <Building2 size={18} />
                         </div>
                         <div>
-                          <p className="text-sm font-semibold text-white">
+                          <p className="text-sm font-semibold text-main">
                             Workspace: {inv.workspaceId?.name || 'Workspace'}
                           </p>
-                          <p className="text-xs text-zinc-400">
-                            Invited by <strong className="text-zinc-300">{inv.inviter?.name}</strong> ({inv.inviter?.email})
+                          <p className="text-xs text-muted">
+                            Invited by <strong className="text-main">{inv.inviter?.name}</strong> ({inv.inviter?.email})
                           </p>
                         </div>
                       </div>
@@ -166,13 +165,13 @@ export default function TeamPage() {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => handleRespondInvitation(inv._id, 'accept')}
-                          className="flex items-center gap-1.5 rounded-lg bg-zinc-100 px-3.5 py-1.5 text-xs font-semibold text-zinc-950 btn-interaction hover:bg-white"
+                          className="btn-primary flex items-center gap-1.5 px-3.5 py-1.5 text-xs"
                         >
                           <Check size={14} /> Accept
                         </button>
                         <button
                           onClick={() => handleRespondInvitation(inv._id, 'reject')}
-                          className="flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-3.5 py-1.5 text-xs font-medium text-zinc-300 btn-interaction hover:bg-zinc-800"
+                          className="btn-secondary flex items-center gap-1.5 px-3.5 py-1.5 text-xs"
                         >
                           <X size={14} /> Decline
                         </button>
@@ -185,27 +184,27 @@ export default function TeamPage() {
 
             {/* Team Members Directory */}
             <div>
-              <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-                <Users size={18} className="text-zinc-400" /> Registered Users & Team Directory ({users.length})
+              <h3 className="text-base font-semibold text-main mb-3 flex items-center gap-2">
+                <Users size={17} className="text-muted" /> Team Directory ({users.length})
               </h3>
 
-              <div className="rounded-xl border border-zinc-800 bg-zinc-900/80 divide-y divide-zinc-800/80 shadow-xl overflow-hidden">
+              <div className="card-simple divide-y divide-[var(--border-main)] overflow-hidden">
                 {users.length === 0 ? (
-                  <div className="p-6 text-center text-zinc-400">No registered users found.</div>
+                  <div className="p-6 text-center text-sm text-muted">No registered users found.</div>
                 ) : (
                   users.map((u) => (
-                    <div key={u._id} className="flex items-center justify-between p-4 hover:bg-zinc-900 transition">
+                    <div key={u._id} className="flex items-center justify-between p-4">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-zinc-800 border border-zinc-700 font-semibold text-zinc-200">
+                        <div className="surface-subtle flex h-9 w-9 items-center justify-center rounded-full font-semibold text-sm text-main">
                           {u.name?.charAt(0)?.toUpperCase() || 'U'}
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-white">{u.name}</p>
-                          <p className="text-xs text-zinc-400">{u.email}</p>
+                          <p className="text-sm font-medium text-main">{u.name}</p>
+                          <p className="text-xs text-muted">{u.email}</p>
                         </div>
                       </div>
 
-                      <span className="text-xs px-2.5 py-1 rounded-full border border-zinc-800 bg-zinc-950 text-zinc-400">
+                      <span className="surface-subtle text-xs px-2.5 py-0.5 rounded-md text-muted">
                         {u.role || 'Team Member'}
                       </span>
                     </div>

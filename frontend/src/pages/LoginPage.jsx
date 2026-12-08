@@ -1,10 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import CustomCursor from '../components/CustomCursor';
-import Magnetic from '../components/Magnetic';
+import ThemeToggle from '../components/ThemeToggle';
 import api from '../services/api';
-import { ArrowRight, Lock, Mail, Eye, EyeOff, KeyRound, CheckCircle2 } from 'lucide-react';
+import { Eye, EyeOff, CheckCircle2 } from 'lucide-react';
 
 export default function LoginPage() {
   const location = useLocation();
@@ -17,7 +16,6 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Forgot password state
   const [isForgotPassword, setIsForgotPassword] = useState(false);
   const [resetEmail, setResetEmail] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -77,47 +75,39 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#050508] font-sans text-zinc-100 flex items-center justify-center p-4 overflow-hidden selection:bg-purple-900 selection:text-white">
-      <CustomCursor />
+    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] flex items-center justify-center p-4">
+      <div className="fixed top-4 right-4">
+        <ThemeToggle />
+      </div>
 
-      {/* Ambient glowing purple background spheres */}
-      <div className="pointer-events-none fixed -top-32 -left-32 h-[550px] w-[550px] rounded-full bg-purple-600/15 blur-[150px]" />
-      <div className="pointer-events-none fixed -bottom-32 -right-32 h-[550px] w-[550px] rounded-full bg-indigo-600/15 blur-[150px]" />
-      <div className="pointer-events-none fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[400px] w-[400px] rounded-full bg-fuchsia-600/10 blur-[160px]" />
-
-      <div className="w-full max-w-md relative z-10 animate-fade-in my-8">
-        {/* Brand Logo */}
-        <div className="flex flex-col items-center text-center mb-6">
-          <Magnetic strength={5}>
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 via-fuchsia-600 to-indigo-600 text-white font-black text-xl shadow-xl shadow-purple-600/40 mb-3">
-              TC
-            </div>
-          </Magnetic>
-          <h1 className="text-3xl font-black tracking-tight text-white">
+      <div className="w-full max-w-md">
+        <div className="text-center mb-6">
+          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-white font-bold text-sm">
+            TB
+          </div>
+          <h1 className="text-2xl font-bold text-main">
             {isForgotPassword ? 'Reset Password' : 'Sign in to Team Board'}
           </h1>
-          <p className="text-sm text-purple-200/70 mt-1">
+          <p className="text-sm text-muted mt-1">
             {isForgotPassword
               ? 'Enter your email and choose a new password'
               : 'Enter your credentials to access your workspace'}
           </p>
         </div>
 
-        {/* Auth Glass Card */}
-        <div className="glass-card-purple p-8 rounded-3xl shadow-2xl relative overflow-hidden">
-          {/* Mode Tabs */}
+        <div className="card-simple p-6 sm:p-7">
           {!isForgotPassword && (
-            <div className="grid grid-cols-2 p-1 mb-6 rounded-2xl bg-purple-950/60 border border-purple-800/40">
+            <div className="grid grid-cols-2 gap-1 p-1 mb-6 rounded-lg surface-subtle">
               <button
                 type="button"
-                className="py-2.5 text-xs font-bold rounded-xl transition-all bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-900/50"
+                className="py-2 text-xs font-semibold rounded-md bg-indigo-600 text-white"
               >
                 Sign In
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/register', { state: { email } })}
-                className="py-2.5 text-xs font-bold rounded-xl transition-all text-purple-300/70 hover:text-white"
+                className="py-2 text-xs font-semibold rounded-md text-muted hover:text-main"
               >
                 Create Account
               </button>
@@ -125,76 +115,66 @@ export default function LoginPage() {
           )}
 
           {isForgotPassword ? (
-            /* Reset Password Form */
-            <form onSubmit={handleResetPassword} className="space-y-4 animate-fade-in">
+            <form onSubmit={handleResetPassword} className="space-y-4">
               {resetError && (
-                <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-semibold text-rose-300">
+                <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-400">
                   {resetError}
                 </div>
               )}
               {resetSuccess && (
-                <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs font-semibold text-emerald-300 flex items-center gap-2">
-                  <CheckCircle2 size={16} />
+                <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-400 flex items-center gap-2">
+                  <CheckCircle2 size={15} />
                   <span>{resetSuccess}</span>
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">
-                  Account Email
-                </label>
-                <div className="relative">
-                  <Mail size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400/60" />
-                  <input
-                    type="email"
-                    required
-                    value={resetEmail}
-                    onChange={(e) => setResetEmail(e.target.value)}
-                    placeholder="name@company.com"
-                    className="w-full rounded-xl border border-purple-900/50 bg-purple-950/40 pl-11 pr-4 py-3 text-sm text-white placeholder-purple-300/40 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
-                  />
-                </div>
+                <label className="block text-xs font-medium text-muted mb-1.5">Account Email</label>
+                <input
+                  type="email"
+                  required
+                  value={resetEmail}
+                  onChange={(e) => setResetEmail(e.target.value)}
+                  placeholder="name@company.com"
+                  className="input-simple w-full px-3.5 py-2.5 text-sm"
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">
+                <label className="block text-xs font-medium text-muted mb-1.5">
                   New Password (min 6 characters)
                 </label>
-                <div className="relative">
-                  <KeyRound size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400/60" />
-                  <input
-                    type="password"
-                    required
-                    minLength={6}
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="Enter new password"
-                    className="w-full rounded-xl border border-purple-900/50 bg-purple-950/40 pl-11 pr-4 py-3 text-sm text-white placeholder-purple-300/40 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
-                  />
-                </div>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="Enter new password"
+                  className="input-simple w-full px-3.5 py-2.5 text-sm"
+                />
               </div>
 
               <button
                 type="submit"
                 disabled={isResetting}
-                className="w-full btn-purple-glow py-3.5 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer mt-3"
+                className="btn-primary w-full py-2.5 text-sm cursor-pointer"
               >
-                {isResetting ? <span>Updating Password...</span> : <span>Update & Sign In</span>}
+                {isResetting ? 'Updating Password...' : 'Update & Sign In'}
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsForgotPassword(false)}
-                className="w-full text-center text-xs font-bold text-purple-300 hover:text-white pt-2 transition-colors"
+                className="w-full text-center text-xs font-medium text-muted hover:text-main pt-1"
               >
-                ← Back to Sign In
+                Back to Sign In
               </button>
             </form>
           ) : (
-            /* Login Form */
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-semibold text-rose-300 animate-scale-in">
+                <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-400">
                   <p>{error}</p>
                   <div className="mt-2 pt-2 border-t border-rose-500/20 flex flex-wrap gap-3">
                     <button
@@ -203,14 +183,14 @@ export default function LoginPage() {
                         setResetEmail(email);
                         setIsForgotPassword(true);
                       }}
-                      className="text-purple-300 hover:text-white underline font-bold"
+                      className="text-indigo-400 hover:underline font-medium"
                     >
                       Forgot password?
                     </button>
                     <button
                       type="button"
                       onClick={() => navigate('/register', { state: { email } })}
-                      className="text-purple-300 hover:text-white underline font-bold"
+                      className="text-indigo-400 hover:underline font-medium"
                     >
                       Create account instead
                     </button>
@@ -219,54 +199,47 @@ export default function LoginPage() {
               )}
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">
-                  Email Address
-                </label>
-                <div className="relative">
-                  <Mail size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400/60" />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@company.com"
-                    className="w-full rounded-xl border border-purple-900/50 bg-purple-950/40 pl-11 pr-4 py-3 text-sm text-white placeholder-purple-300/40 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
-                  />
-                </div>
+                <label className="block text-xs font-medium text-muted mb-1.5">Email Address</label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@company.com"
+                  className="input-simple w-full px-3.5 py-2.5 text-sm"
+                />
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-purple-300">
-                    Password
-                  </label>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-xs font-medium text-muted">Password</label>
                   <button
                     type="button"
                     onClick={() => {
                       setResetEmail(email);
                       setIsForgotPassword(true);
                     }}
-                    className="text-xs text-purple-400 hover:text-purple-200 transition-colors"
+                    className="text-xs text-indigo-500 hover:underline"
                   >
                     Forgot?
                   </button>
                 </div>
                 <div className="relative">
-                  <Lock size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400/60" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full rounded-xl border border-purple-900/50 bg-purple-950/40 pl-11 pr-11 py-3 text-sm text-white placeholder-purple-300/40 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
+                    className="input-simple w-full px-3.5 pr-10 py-2.5 text-sm"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-purple-400/60 hover:text-purple-200"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-main"
+                    aria-label="Toggle password visibility"
                   >
-                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
                 </div>
               </div>
@@ -274,27 +247,16 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full btn-purple-glow py-3.5 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer mt-2"
+                className="btn-primary w-full py-2.5 text-sm cursor-pointer"
               >
-                {isSubmitting ? (
-                  <span>Signing in...</span>
-                ) : (
-                  <>
-                    <span>Sign In</span>
-                    <ArrowRight size={16} />
-                  </>
-                )}
+                {isSubmitting ? 'Signing in...' : 'Sign In'}
               </button>
             </form>
           )}
 
-          <div className="mt-6 pt-5 border-t border-purple-900/40 text-center text-xs text-purple-300/70">
+          <div className="mt-5 pt-4 border-t border-[var(--border-main)] text-center text-xs text-muted">
             Don't have an account yet?{' '}
-            <Link
-              to="/register"
-              state={{ email }}
-              className="font-bold text-purple-300 hover:text-white transition-colors underline"
-            >
+            <Link to="/register" state={{ email }} className="font-semibold text-indigo-500 hover:underline">
               Create account
             </Link>
           </div>

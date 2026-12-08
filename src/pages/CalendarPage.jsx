@@ -31,32 +31,36 @@ export default function CalendarPage() {
 
   return (
     <DashboardLayout title="Calendar">
-      <div className="space-y-4 animate-fade-in">
-        <div className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4">
-          <h2 className="text-lg font-semibold text-white tracking-tight">Calendar view</h2>
-          <p className="text-sm text-zinc-400">Tasks grouped by deadline date</p>
+      <div className="space-y-4">
+        <div className="card-simple p-4">
+          <h2 className="text-base font-semibold text-main">Calendar view</h2>
+          <p className="text-sm text-muted">Tasks grouped by deadline date.</p>
         </div>
 
         <div className="grid gap-4">
           {Object.keys(tasksByDate).length === 0 && (
-            <div className="rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 text-center text-zinc-400">No tasks found.</div>
+            <div className="card-simple p-6 text-center text-sm text-muted">No tasks found.</div>
           )}
 
           {Object.entries(tasksByDate)
             .sort()
             .map(([date, items]) => (
-              <div key={date} className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4">
+              <div key={date} className="card-simple p-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-medium text-white">{date === 'no-deadline' ? 'No deadline' : date}</h3>
-                  <p className="text-sm text-zinc-400">{items.length} task{items.length !== 1 ? 's' : ''}</p>
+                  <h3 className="font-medium text-main">{date === 'no-deadline' ? 'No deadline' : date}</h3>
+                  <p className="text-xs text-muted">
+                    {items.length} task{items.length !== 1 ? 's' : ''}
+                  </p>
                 </div>
                 <ul className="mt-3 space-y-2">
                   {items.map((t) => (
-                    <li key={t._id} className="rounded-lg bg-zinc-950 p-3 border border-zinc-800/80">
-                      <Link to={`/tasks/${t._id}`} className="text-sm font-medium text-white hover:text-zinc-300">
+                    <li key={t._id} className="surface-subtle rounded-lg p-3">
+                      <Link to={`/tasks/${t._id}`} className="text-sm font-medium text-main hover:underline">
                         {t.title}
                       </Link>
-                      <div className="text-xs text-zinc-400 mt-1">{t.status} — {t.priority || 'Normal'}</div>
+                      <div className="text-xs text-muted mt-0.5">
+                        {t.status} — {t.priority || 'Normal'}
+                      </div>
                     </li>
                   ))}
                 </ul>

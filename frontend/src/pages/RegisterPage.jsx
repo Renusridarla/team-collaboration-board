@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import CustomCursor from '../components/CustomCursor';
-import Magnetic from '../components/Magnetic';
-import { User, Mail, Lock, ShieldCheck, ArrowRight, Eye, EyeOff, AlertCircle } from 'lucide-react';
+import ThemeToggle from '../components/ThemeToggle';
+import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 
 export default function RegisterPage() {
   const location = useLocation();
@@ -24,10 +23,8 @@ export default function RegisterPage() {
     }
   }, [location.state]);
 
-  const isEmailExistsError = error && (
-    error.toLowerCase().includes('already exists') ||
-    error.toLowerCase().includes('email exists')
-  );
+  const isEmailExistsError =
+    error && (error.toLowerCase().includes('already exists') || error.toLowerCase().includes('email exists'));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -47,115 +44,92 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#050508] font-sans text-zinc-100 flex items-center justify-center p-4 overflow-hidden selection:bg-purple-900 selection:text-white">
-      <CustomCursor />
+    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] flex items-center justify-center p-4">
+      <div className="fixed top-4 right-4">
+        <ThemeToggle />
+      </div>
 
-      {/* Ambient glowing purple background spheres */}
-      <div className="pointer-events-none fixed -top-32 -left-32 h-[550px] w-[550px] rounded-full bg-purple-600/15 blur-[150px]" />
-      <div className="pointer-events-none fixed -bottom-32 -right-32 h-[550px] w-[550px] rounded-full bg-indigo-600/15 blur-[150px]" />
-      <div className="pointer-events-none fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[400px] w-[400px] rounded-full bg-fuchsia-600/10 blur-[160px]" />
-
-      <div className="w-full max-w-md relative z-10 animate-fade-in my-8">
-        {/* Brand Logo */}
-        <div className="flex flex-col items-center text-center mb-6">
-          <Magnetic strength={5}>
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 via-fuchsia-600 to-indigo-600 text-white font-black text-xl shadow-xl shadow-purple-600/40 mb-3">
-              TC
-            </div>
-          </Magnetic>
-          <h1 className="text-3xl font-black tracking-tight text-white">Create an Account</h1>
-          <p className="text-sm text-purple-200/70 mt-1">Join Team Collaboration Board to start managing projects</p>
+      <div className="w-full max-w-md my-6">
+        <div className="text-center mb-6">
+          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-white font-bold text-sm">
+            TB
+          </div>
+          <h1 className="text-2xl font-bold text-main">Create an Account</h1>
+          <p className="text-sm text-muted mt-1">Join Team Board to manage your projects</p>
         </div>
 
-        {/* Register Glass Card */}
-        <div className="glass-card-purple p-8 rounded-3xl shadow-2xl relative overflow-hidden">
-          {/* Mode Tabs */}
-          <div className="grid grid-cols-2 p-1 mb-6 rounded-2xl bg-purple-950/60 border border-purple-800/40">
+        <div className="card-simple p-6 sm:p-7">
+          <div className="grid grid-cols-2 gap-1 p-1 mb-6 rounded-lg surface-subtle">
             <button
               type="button"
               onClick={() => navigate('/login', { state: { email } })}
-              className="py-2.5 text-xs font-bold rounded-xl transition-all text-purple-300/70 hover:text-white"
+              className="py-2 text-xs font-semibold rounded-md text-muted hover:text-main"
             >
               Sign In
             </button>
             <button
               type="button"
-              className="py-2.5 text-xs font-bold rounded-xl transition-all bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-900/50"
+              className="py-2 text-xs font-semibold rounded-md bg-indigo-600 text-white"
             >
               Create Account
             </button>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {error && (
-              isEmailExistsError ? (
-                <div className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs animate-scale-in">
-                  <div className="flex items-center gap-2 text-amber-300 font-bold text-sm mb-1.5">
-                    <AlertCircle size={18} />
-                    <span>Account Already Exists!</span>
+            {error &&
+              (isEmailExistsError ? (
+                <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3.5 text-xs">
+                  <div className="flex items-center gap-2 text-amber-500 font-semibold mb-1">
+                    <AlertCircle size={15} />
+                    <span>Account Already Exists</span>
                   </div>
-                  <p className="text-amber-200/90 mb-3 leading-relaxed">
-                    The email <strong className="text-white underline">{email}</strong> already has an account. You are on the <span className="font-semibold text-white">Create Account</span> page!
+                  <p className="text-muted mb-2.5">
+                    <strong className="text-main">{email}</strong> is already registered.
                   </p>
                   <button
                     type="button"
                     onClick={() => navigate('/login', { state: { email } })}
-                    className="w-full btn-purple-glow py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-lg"
+                    className="btn-primary w-full py-2 text-xs"
                   >
-                    <span>Switch to Sign In as {email}</span>
-                    <ArrowRight size={14} />
+                    Switch to Sign In
                   </button>
                 </div>
               ) : (
-                <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs font-semibold text-rose-300 animate-scale-in">
+                <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-400">
                   {error}
                 </div>
-              )
-            )}
+              ))}
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-1.5">
-                Full Name *
-              </label>
-              <div className="relative">
-                <User size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400/60" />
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Renu Sri"
-                  className="w-full rounded-xl border border-purple-900/50 bg-purple-950/40 pl-11 pr-4 py-2.5 text-sm text-white placeholder-purple-300/40 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
-                />
-              </div>
+              <label className="block text-xs font-medium text-muted mb-1.5">Full Name *</label>
+              <input
+                type="text"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Renu Sri"
+                className="input-simple w-full px-3.5 py-2.5 text-sm"
+              />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-1.5">
-                Email Address *
-              </label>
-              <div className="relative">
-                <Mail size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400/60" />
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (error) setError('');
-                  }}
-                  placeholder="name@company.com"
-                  className="w-full rounded-xl border border-purple-900/50 bg-purple-950/40 pl-11 pr-4 py-2.5 text-sm text-white placeholder-purple-300/40 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
-                />
-              </div>
+              <label className="block text-xs font-medium text-muted mb-1.5">Email Address *</label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (error) setError('');
+                }}
+                placeholder="name@company.com"
+                className="input-simple w-full px-3.5 py-2.5 text-sm"
+              />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-1.5">
-                Password *
-              </label>
+              <label className="block text-xs font-medium text-muted mb-1.5">Password *</label>
               <div className="relative">
-                <Lock size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400/60" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
@@ -163,59 +137,44 @@ export default function RegisterPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-xl border border-purple-900/50 bg-purple-950/40 pl-11 pr-11 py-2.5 text-sm text-white placeholder-purple-300/40 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
+                  className="input-simple w-full px-3.5 pr-10 py-2.5 text-sm"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-purple-400/60 hover:text-purple-200"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-main"
+                  aria-label="Toggle password visibility"
                 >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-purple-300 mb-1.5">
-                Role
-              </label>
-              <div className="relative">
-                <ShieldCheck size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400/60" />
-                <select
-                  value={role}
-                  onChange={(e) => setRole(e.target.value)}
-                  className="w-full rounded-xl border border-purple-900/50 bg-purple-950/40 pl-11 pr-4 py-2.5 text-sm text-white focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
-                >
-                  <option value="Team Member" className="bg-[#050508] text-white">Team Member</option>
-                  <option value="Project Manager" className="bg-[#050508] text-white">Project Manager</option>
-                  <option value="Admin" className="bg-[#050508] text-white">Admin</option>
-                </select>
-              </div>
+              <label className="block text-xs font-medium text-muted mb-1.5">Role</label>
+              <select
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+                className="input-simple w-full px-3.5 py-2.5 text-sm"
+              >
+                <option value="Team Member">Team Member</option>
+                <option value="Project Manager">Project Manager</option>
+                <option value="Admin">Admin</option>
+              </select>
             </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full btn-purple-glow py-3.5 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer mt-2"
+              className="btn-primary w-full py-2.5 text-sm cursor-pointer"
             >
-              {isSubmitting ? (
-                <span>Creating Account...</span>
-              ) : (
-                <>
-                  <span>Create Account</span>
-                  <ArrowRight size={16} />
-                </>
-              )}
+              {isSubmitting ? 'Creating Account...' : 'Create Account'}
             </button>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-purple-900/40 text-center text-xs text-purple-300/70">
+          <div className="mt-5 pt-4 border-t border-[var(--border-main)] text-center text-xs text-muted">
             Already have an account?{' '}
-            <Link
-              to="/login"
-              state={{ email }}
-              className="font-bold text-purple-300 hover:text-white transition-colors underline"
-            >
+            <Link to="/login" state={{ email }} className="font-semibold text-indigo-500 hover:underline">
               Sign in
             </Link>
           </div>

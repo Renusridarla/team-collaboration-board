@@ -32,33 +32,53 @@ export default function NotificationBell() {
     try { await api.delete(`/notifications/${id}`); load(); } catch (e) {}
   };
 
-  const unreadCount = notifications.filter(n => !n.isRead).length;
+  const unreadCount = notifications.filter((n) => !n.isRead).length;
 
   return (
     <div ref={ref} className="relative">
-      <button onClick={() => setOpen(v => !v)} className="relative rounded-full border border-zinc-800 p-2 text-zinc-300 hover:bg-zinc-800">
-        <Bell size={18} />
-        {unreadCount > 0 && <span className="absolute -right-1 -top-1 inline-flex items-center justify-center rounded-full bg-zinc-700 border border-zinc-600 px-1.5 py-0.5 text-xs text-white">{unreadCount}</span>}
+      <button
+        onClick={() => setOpen((v) => !v)}
+        aria-label="Notifications"
+        className="btn-secondary relative flex h-9 w-9 items-center justify-center rounded-lg"
+      >
+        <Bell size={16} />
+        {unreadCount > 0 && (
+          <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-semibold text-white">
+            {unreadCount}
+          </span>
+        )}
       </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-2 w-80 rounded-lg border border-zinc-700 bg-zinc-900 p-3 shadow-xl">
-          <div className="flex items-center justify-between">
-            <div className="text-sm font-medium text-white">Notifications</div>
-            <button onClick={() => { setOpen(false); }} className="text-xs text-zinc-400">Close</button>
+        <div className="card-simple absolute right-0 z-50 mt-2 w-80 p-3 shadow-lg">
+          <div className="flex items-center justify-between pb-2 border-b border-[var(--border-main)]">
+            <div className="text-sm font-semibold text-main">Notifications</div>
+            <button onClick={() => setOpen(false)} className="text-xs text-muted hover:text-main">
+              Close
+            </button>
           </div>
-          <div className="mt-3 space-y-2 max-h-64 overflow-auto">
-            {notifications.length === 0 && <div className="text-sm text-zinc-400">No notifications</div>}
-            {notifications.map(n => (
-              <div key={n._id} className={`rounded-md p-2 ${n.isRead ? 'bg-zinc-800' : 'bg-zinc-800/60'}`}>
-                <div className="flex justify-between">
-                  <div className="text-sm text-white">{n.title}</div>
-                  <div className="text-xs text-zinc-400">{new Date(n.createdAt).toLocaleString()}</div>
+          <div className="mt-2.5 space-y-2 max-h-64 overflow-auto">
+            {notifications.length === 0 && (
+              <div className="py-4 text-center text-sm text-muted">No notifications</div>
+            )}
+            {notifications.map((n) => (
+              <div key={n._id} className="surface-subtle rounded-lg p-2.5">
+                <div className="flex justify-between gap-2">
+                  <div className="text-sm font-medium text-main">{n.title}</div>
+                  <div className="text-xs text-muted shrink-0">
+                    {new Date(n.createdAt).toLocaleDateString()}
+                  </div>
                 </div>
-                <div className="text-sm text-zinc-300">{n.message}</div>
-                <div className="mt-2 flex gap-2">
-                  {!n.isRead && <button onClick={() => markRead(n._id)} className="text-xs text-zinc-300">Mark read</button>}
-                  <button onClick={() => del(n._id)} className="text-xs text-zinc-400">Delete</button>
+                <div className="mt-0.5 text-xs text-muted">{n.message}</div>
+                <div className="mt-2 flex gap-3">
+                  {!n.isRead && (
+                    <button onClick={() => markRead(n._id)} className="text-xs font-medium text-indigo-500">
+                      Mark read
+                    </button>
+                  )}
+                  <button onClick={() => del(n._id)} className="text-xs text-muted hover:text-rose-500">
+                    Delete
+                  </button>
                 </div>
               </div>
             ))}
